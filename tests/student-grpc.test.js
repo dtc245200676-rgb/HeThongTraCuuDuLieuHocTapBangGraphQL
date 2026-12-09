@@ -1,0 +1,24 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { grpc, loadService } from '../src/shared/grpc.js';
+import { openDatabase, migrate, seed } from '../src/database/db.js';
+import { createStudentServer } from '../src/services/student.js';
+test('Student gRPC CRUD and error statuses', async t => {
+  const db = openDatabase('student', ':memory:');
+  migrate(db, 'student'); seed(db, 'student');
+  const server = createStudentServer(db);
+  let client;
+  t.after(() => { client?.close(); server.forceShutdown(); db.close(); });
+  const port = await new Promise((resolve, reject) => server.bindAsync('127.0.0.1:0', grpc.ServerCredentials.createInsecure(), (err, port) => err ? reject(err) : resolve(port)));
+  client = new (loadService('student.proto').StudentService)(`127.0.0.1:${port}`, grpc.credentials.createInsecure());
+  const call = (method, body) => new Promise((resolve, reject) => client[method](body, {deadline: Date.now()+5000}, (err, result) => err ? reject(err) : resolve(result)));
+  const student = {id:'SV003', name:'Test Student', email:'test@example.edu.vn'};
+  assert.equal((await call('listStudents', {})).students.length, 2);
+  assert.deepEqual((await call('createStudent', student)).student, student);
+  await assert.rejects(call('createStudent', student), {code:grpc.status.ALREADY_EXISTS});
+  await assert.rejects(call('updateStudent', {...student,email:'invalid'}), {code:grpc.status.INVALID_ARGUMENT});
+  assert.equal((await call('updateStudent', {...student,name:'Updated'})).student.name, 'Updated');
+  assert.equal((await call('getStudent', {id:student.id})).student.name, 'Updated');
+  assert.equal((await call('deleteStudent', {id:student.id})).deleted, true);
+  await assert.rejects(call('getStudent', {id:student.id}), {code:grpc.status.NOT_FOUND});
+});

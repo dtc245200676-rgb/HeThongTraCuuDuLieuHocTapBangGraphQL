@@ -1,12 +1,12 @@
 # Đề tài 19 — Hệ thống tra cứu dữ liệu học tập bằng GraphQL
 
-**Tuần 2/9 — cơ sở dữ liệu riêng cho từng service.** Công cụ: VS Code, Node.js 22.13+ (khuyến nghị bản LTS 22 hoặc 24 mới nhất), Apollo Server 5, gRPC Node, GraphQL, SQLite tích hợp trong Node.js (`node:sqlite`). Không cần cài SQL Server hoặc SQLite CLI riêng.
+**Tuần 3/9 — Student Service CRUD, validation và kiểm thử.** Công cụ: VS Code, Node.js 22.13+ (khuyến nghị bản LTS 22 hoặc 24 mới nhất), Apollo Server 5, gRPC Node, GraphQL, SQLite tích hợp trong Node.js (`node:sqlite`). Không cần cài SQL Server hoặc SQLite CLI riêng.
 
 ## Yêu cầu đề bài
 - Một GraphQL API tại `POST /graphql` làm đầu vào cho client.
 - Student Service và Course Service độc lập, Gateway gọi qua gRPC.
 - Có `Student`, `Course`, `Enrollment`; hỗ trợ truy vấn lồng nhau.
-- Tuần 2: mỗi service dùng database riêng, migration và seed. CRUD/mutation, lọc và các chức năng còn lại tiếp tục ở các tuần sau theo roadmap.
+- Tuần 2: mỗi service dùng database riêng, migration và seed. Tuần 3: Student CRUD qua gRPC; GraphQL mutation và các chức năng còn lại tiếp tục theo roadmap.
 
 ## Sơ đồ
 
@@ -57,30 +57,12 @@ Kết quả kỳ vọng với seed gốc: 2 sinh viên, 3 học phần, 3 bản 
 - `src/database/` — mở database, migration/seed, repository truy vấn SQL.
 - `database/student/`, `database/course/` — SQL migration và seed độc lập.
 - `data/` — database sinh ra tại máy chạy (không commit).
-- `src/shared/`, `proto/` — tiện ích/hợp đồng gRPC (giữ nguyên).
+- `src/shared/`, `proto/` — tiện ích/hợp đồng gRPC (Student proto mở rộng CRUD).
 - `docs/` — roadmap 9 tuần và tài liệu tuần 2.
 - `tests/` — test schema và database.
 
-## GitHub — commit tuần 2
+## Tuần 3 — nghiệm thu và GitHub
 
-Thực hiện trong thư mục repo Git hiện có (không tạo Git mới nếu đã có repo):
+Xem [WEEK_03.md](docs/WEEK_03.md) để kiểm thử CRUD qua Postman gRPC, validation và commit. `npm run test:student` chạy test nghiệp vụ và giao tiếp gRPC. Không xóa sinh viên seed có enrollment trong demo vì đồng bộ liên dịch vụ chưa thuộc tuần 3.
 
-```bash
-git status
-git remote -v
-git add .
-git diff --cached --stat
-git commit -m "feat(week2): add separate databases"
-git push
-```
-
-Nếu chưa có upstream, dùng `git push -u origin main` khi nhánh hiện tại là `main`. Kiểm tra remote và branch trước khi push. Không force push. Không commit `node_modules`, `.env` hoặc `data/`. Nếu repo đã thay đổi kể từ bản ZIP tuần 1, kiểm tra và hợp nhất thay đổi trước khi commit.
-
-## Nghiệm thu tuần 2
-- [x] Hai bộ migration/seed SQL và hai file DB độc lập khi chạy init.
-- [x] Service đọc từ SQLite, không còn mảng mock.
-- [x] Test database: migration/seed lặp lại, truy vấn, ràng buộc, lưu bền và tách DB.
-- [ ] Chạy `npm test` và `npm run dev`, kiểm tra truy vấn GraphQL trên máy có dependencies.
-- [ ] Commit và push lên GitHub.
-
-Xem chi tiết tại `docs/WEEK_02.md` và `docs/ROADMAP_9_WEEKS.md`.
+Commit: `feat(week3): implement student service`.
