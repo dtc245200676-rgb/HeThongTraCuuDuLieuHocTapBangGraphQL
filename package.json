@@ -1,23 +1,24 @@
 {
   "name": "graphql-study-lookup",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
-  "description": "Week 3: Student Service CRUD and validation",
+  "description": "Week 4: Course Service CRUD and enrollment",
   "engines": {
     "node": ">=22.13.0"
   },
   "scripts": {
     "start": "node src/gateway/server.js",
     "start:student": "node src/services/student-main.js",
-    "start:course": "node src/services/course.js",
+    "start:course": "node src/services/course-main.js",
     "dev": "concurrently -k -n student,course,graphql \"npm run start:student\" \"npm run start:course\" \"npm start\"",
     "test": "node --test tests/*.test.js",
     "db:migrate": "node src/database/cli.js migrate",
     "db:seed": "node src/database/cli.js seed",
     "db:init": "node src/database/cli.js init",
     "test:db": "node --test tests/database.test.js",
-    "test:student": "node --test tests/student*.test.js"
+    "test:student": "node --test tests/student*.test.js",
+    "test:course": "node --test tests/course*.test.js"
   },
   "dependencies": {
     "@apollo/server": "^5.0.0",

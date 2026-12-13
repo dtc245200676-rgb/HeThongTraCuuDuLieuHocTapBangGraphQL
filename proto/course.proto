@@ -3,6 +3,11 @@ package study;
 service CourseService {
   rpc ListCourses (Empty) returns (CourseList);
   rpc GetCourse (CourseId) returns (CourseReply);
+  rpc CreateCourse (Course) returns (CourseReply);
+  rpc UpdateCourse (Course) returns (CourseReply);
+  rpc DeleteCourse (CourseId) returns (DeleteReply);
+  rpc EnrollStudent (Enrollment) returns (EnrollmentReply);
+  rpc UnenrollStudent (Enrollment) returns (DeleteReply);
   rpc GetEnrollmentsByStudent (StudentId) returns (EnrollmentList);
 }
 message Empty {}
@@ -13,3 +18,6 @@ message Enrollment { string studentId = 1; string courseId = 2; }
 message CourseList { repeated Course courses = 1; }
 message CourseReply { Course course = 1; }
 message EnrollmentList { repeated Enrollment enrollments = 1; }
+
+message DeleteReply { bool deleted = 1; }
+message EnrollmentReply { Enrollment enrollment = 1; }

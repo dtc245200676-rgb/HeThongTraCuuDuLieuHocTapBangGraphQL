@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {grpc,loadService} from '../src/shared/grpc.js';
+import {openDatabase,migrate,seed} from '../src/database/db.js';
+import {createCourseServer} from '../src/services/course.js';
+test('Course gRPC CRUD and enrollment',async t=>{
+  const db=openDatabase('course',':memory:'); migrate(db,'course'); seed(db,'course');
+  const server=createCourseServer(db,async id=>id==='SV001'); let client;
+  t.after(()=>{client?.close();server.forceShutdown();db.close();});
+  const port=await new Promise((resolve,reject)=>server.bindAsync('127.0.0.1:0',grpc.ServerCredentials.createInsecure(),(err,port)=>err?reject(err):resolve(port)));
+  client=new (loadService('course.proto').CourseService)(`127.0.0.1:${port}`,grpc.credentials.createInsecure());
+  const call=(method,body)=>new Promise((resolve,reject)=>client[method](body,{deadline:Date.now()+5000},(err,result)=>err?reject(err):resolve(result)));
+  const c={id:'HP004',title:'GraphQL',credits:3}, e={studentId:'SV001',courseId:'HP004'};
+  assert.deepEqual((await call('createCourse',c)).course,c);
+  await assert.rejects(call('createCourse',c),{code:grpc.status.ALREADY_EXISTS});
+  assert.equal((await call('updateCourse',{...c,credits:4})).course.credits,4);
+  assert.deepEqual((await call('enrollStudent',e)).enrollment,e);
+  await assert.rejects(call('enrollStudent',e),{code:grpc.status.ALREADY_EXISTS});
+  await assert.rejects(call('enrollStudent',{...e,studentId:'UNKNOWN'}),{code:grpc.status.NOT_FOUND});
+  assert.equal((await call('unenrollStudent',e)).deleted,true);
+  assert.equal((await call('deleteCourse',{id:c.id})).deleted,true);
+  await assert.rejects(call('getCourse',{id:c.id}),{code:grpc.status.NOT_FOUND});
+});

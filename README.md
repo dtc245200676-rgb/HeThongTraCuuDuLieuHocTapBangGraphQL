@@ -1,6 +1,6 @@
 # Đề tài 19 — Hệ thống tra cứu dữ liệu học tập bằng GraphQL
 
-**Tuần 3/9 — Student Service CRUD, validation và kiểm thử.** Công cụ: VS Code, Node.js 22.13+ (khuyến nghị bản LTS 22 hoặc 24 mới nhất), Apollo Server 5, gRPC Node, GraphQL, SQLite tích hợp trong Node.js (`node:sqlite`). Không cần cài SQL Server hoặc SQLite CLI riêng.
+**Tuần 4/9 — Course Service CRUD và enrollment.** Công cụ: VS Code, Node.js 22.13+ (khuyến nghị bản LTS 22 hoặc 24 mới nhất), Apollo Server 5, gRPC Node, GraphQL, SQLite tích hợp trong Node.js (`node:sqlite`). Không cần cài SQL Server hoặc SQLite CLI riêng.
 
 ## Yêu cầu đề bài
 - Một GraphQL API tại `POST /graphql` làm đầu vào cho client.
@@ -66,3 +66,9 @@ Kết quả kỳ vọng với seed gốc: 2 sinh viên, 3 học phần, 3 bản 
 Xem [WEEK_03.md](docs/WEEK_03.md) để kiểm thử CRUD qua Postman gRPC, validation và commit. `npm run test:student` chạy test nghiệp vụ và giao tiếp gRPC. Không xóa sinh viên seed có enrollment trong demo vì đồng bộ liên dịch vụ chưa thuộc tuần 3.
 
 Commit: `feat(week3): implement student service`.
+
+## Tuần 4
+
+Xem [WEEK_04.md](docs/WEEK_04.md). Course CRUD và đăng ký/hủy học phần qua gRPC; kiểm tra sinh viên qua Student Service. GraphQL Gateway giữ nguyên đến tuần 5.
+
+Commit: `feat(week4): implement course service`.
