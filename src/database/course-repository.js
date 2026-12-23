@@ -11,6 +11,7 @@ export function courseRepository(db) {
     unenrollStudent: e => db.prepare('DELETE FROM enrollments WHERE studentId = ? AND courseId = ?').run(e.studentId,e.courseId).changes > 0,
     listCourses: () => list.all(),
     getCourse: id => get.get(id) ?? null,
+    getEnrollmentsByCourse: id => db.prepare('SELECT studentId, courseId FROM enrollments WHERE courseId = ? ORDER BY studentId').all(id),
     getEnrollmentsByStudent: id => enrollments.all(id)
   };
 }

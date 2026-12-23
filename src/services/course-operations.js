@@ -29,6 +29,7 @@ export function courseOperations(repo, studentExists) {
     },
     updateCourse(input) { const c = validate(input); getCourse(c.id); return repo.updateCourse(c); },
     deleteCourse(value) { if (!repo.deleteCourse(id(value))) fail('NOT_FOUND','Course not found'); return true; },
+    getEnrollmentsByCourse: value => repo.getEnrollmentsByCourse(id(value)),
     getEnrollmentsByStudent: value => repo.getEnrollmentsByStudent(id(value)),
     async enrollStudent(input) {
       const e = enrollment(input);

@@ -8,6 +8,7 @@ service CourseService {
   rpc DeleteCourse (CourseId) returns (DeleteReply);
   rpc EnrollStudent (Enrollment) returns (EnrollmentReply);
   rpc UnenrollStudent (Enrollment) returns (DeleteReply);
+  rpc GetEnrollmentsByCourse (CourseId) returns (EnrollmentList);
   rpc GetEnrollmentsByStudent (StudentId) returns (EnrollmentList);
 }
 message Empty {}

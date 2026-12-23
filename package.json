@@ -1,9 +1,9 @@
 {
   "name": "graphql-study-lookup",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
-  "description": "Week 4: Course Service CRUD and enrollment",
+  "description": "Week 5: GraphQL Gateway, nested resolvers and error handling",
   "engines": {
     "node": ">=22.13.0"
   },
@@ -18,7 +18,8 @@
     "db:init": "node src/database/cli.js init",
     "test:db": "node --test tests/database.test.js",
     "test:student": "node --test tests/student*.test.js",
-    "test:course": "node --test tests/course*.test.js"
+    "test:course": "node --test tests/course*.test.js",
+    "test:gateway": "node --test tests/gateway.test.js tests/schema.test.js"
   },
   "dependencies": {
     "@apollo/server": "^5.0.0",

@@ -1,12 +1,12 @@
 # Đề tài 19 — Hệ thống tra cứu dữ liệu học tập bằng GraphQL
 
-**Tuần 4/9 — Course Service CRUD và enrollment.** Công cụ: VS Code, Node.js 22.13+ (khuyến nghị bản LTS 22 hoặc 24 mới nhất), Apollo Server 5, gRPC Node, GraphQL, SQLite tích hợp trong Node.js (`node:sqlite`). Không cần cài SQL Server hoặc SQLite CLI riêng.
+**Tuần 5/9 — GraphQL Gateway, mutation, resolver lồng nhau và xử lý lỗi.** Công cụ: VS Code, Node.js 22.13+ (khuyến nghị bản LTS 22 hoặc 24 mới nhất), Apollo Server 5, gRPC Node, GraphQL, SQLite tích hợp trong Node.js (`node:sqlite`). Không cần cài SQL Server hoặc SQLite CLI riêng.
 
 ## Yêu cầu đề bài
 - Một GraphQL API tại `POST /graphql` làm đầu vào cho client.
 - Student Service và Course Service độc lập, Gateway gọi qua gRPC.
 - Có `Student`, `Course`, `Enrollment`; hỗ trợ truy vấn lồng nhau.
-- Tuần 2: mỗi service dùng database riêng, migration và seed. Tuần 3: Student CRUD qua gRPC; GraphQL mutation và các chức năng còn lại tiếp tục theo roadmap.
+- Tuần 2: mỗi service dùng database riêng, migration và seed. Tuần 3: Student CRUD qua gRPC; Tuần 4: Course CRUD và enrollment. Tuần 5: tích hợp đầy đủ các mutation vào Gateway.
 
 ## Sơ đồ
 
@@ -25,7 +25,7 @@ Mở thư mục chứa `package.json` bằng File > Open Folder. Mở Terminal v
 
 ```bash
 node -v
-npm install
+npm ci
 npm run db:init
 npm run test:db
 npm test
@@ -52,7 +52,7 @@ query {
 Kết quả kỳ vọng với seed gốc: 2 sinh viên, 3 học phần, 3 bản ghi đăng ký trong DB; SV001 có HP001 và HP003. `student(id: "UNKNOWN")` trả về null, `enrollments(studentId: "UNKNOWN")` trả về mảng rỗng. Dừng bằng Ctrl+C và chạy lại `npm run dev` để kiểm tra dữ liệu vẫn còn.
 
 ## Cấu trúc thư mục
-- `src/gateway/` — GraphQL gateway / schema / resolvers (giữ nguyên tuần 1).
+- `src/gateway/` — GraphQL Gateway / schema / resolvers (mutation, truy vấn lồng nhau, xử lý lỗi).
 - `src/services/` — Student Service và Course Service, mỗi process dùng DB riêng.
 - `src/database/` — mở database, migration/seed, repository truy vấn SQL.
 - `database/student/`, `database/course/` — SQL migration và seed độc lập.
@@ -72,3 +72,7 @@ Commit: `feat(week3): implement student service`.
 Xem [WEEK_04.md](docs/WEEK_04.md). Course CRUD và đăng ký/hủy học phần qua gRPC; kiểm tra sinh viên qua Student Service. GraphQL Gateway giữ nguyên đến tuần 5.
 
 Commit: `feat(week4): implement course service`.
+
+## Tuần 5
+
+Xem [WEEK_05.md](docs/WEEK_05.md) để chạy các Query, Mutation và trường hợp lỗi trong Postman HTTP. `npm run test:gateway` kiểm thử schema và Gateway. Commit: `feat(week5): integrate graphql gateway`.

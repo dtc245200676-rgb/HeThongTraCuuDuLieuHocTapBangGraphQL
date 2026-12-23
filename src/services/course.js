@@ -20,6 +20,7 @@ export function createCourseServer(db, studentExists) {
     createCourse: handle(r => ({course:ops.createCourse(r)})),
     updateCourse: handle(r => ({course:ops.updateCourse(r)})),
     deleteCourse: handle(r => ({deleted:ops.deleteCourse(r.id)})),
+    getEnrollmentsByCourse: handle(r => ({enrollments:ops.getEnrollmentsByCourse(r.id)})),
     getEnrollmentsByStudent: handle(r => ({enrollments:ops.getEnrollmentsByStudent(r.id)})),
     enrollStudent: handle(async r => ({enrollment:await ops.enrollStudent(r)})),
     unenrollStudent: handle(r => ({deleted:ops.unenrollStudent(r)}))
